@@ -67,6 +67,7 @@ function mapTeam(row: Row): TeamMember {
     photo: str(row.photo),
     email: str(row.email),
     linkedin: str(row.linkedin),
+    instagram: str(row.instagram),
     website: str(row.website),
     founder: Boolean(row.founder),
     order: num(row.sort_order),
@@ -103,7 +104,7 @@ export async function getSiteData(): Promise<SiteData> {
         .order("sort_order", { ascending: true }),
       supabase
         .from("team_members")
-        .select("id,name,role,bio,photo,email,linkedin,website,founder,sort_order")
+        .select("id,name,role,bio,photo,email,linkedin,instagram,website,founder,sort_order")
         .order("sort_order", { ascending: true }),
     ]);
 

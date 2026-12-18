@@ -1,23 +1,19 @@
-export function Logo({ compact = false }: { compact?: boolean }) {
+export function LogoMark({ className = "h-7 w-7" }: { className?: string }) {
   return (
-    <span className="inline-flex items-center gap-2.5">
-      <span className="relative flex h-8 w-8 items-center justify-center rounded-[0.6rem] border border-white/15 bg-graphite">
-        <svg viewBox="0 0 32 32" className="h-[22px] w-[22px]" aria-hidden="true">
-          <path
-            d="M8.5 9h13.4L11.6 23h10.4"
-            fill="none"
-            stroke="#EDEDE7"
-            strokeWidth="2.6"
-            strokeLinecap="square"
-          />
-          <circle cx="23.6" cy="9" r="2.1" fill="#D26A42" />
-        </svg>
+    <svg viewBox="0 0 32 32" className={className} aria-hidden="true" fill="none">
+      <path d="M4.5 6.5L15.5 12.8V15.6L9.6 19L15.5 22.3V25.5L4.5 19.4V6.5Z" fill="currentColor" />
+      <path d="M17 10.4L27.5 4.5V22L21.8 25.4V15.2L17 17.9V10.4Z" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function Logo() {
+  return (
+    <span className="inline-flex items-center gap-2.5 text-bone">
+      <LogoMark className="h-7 w-7" />
+      <span className="font-display text-[1.2rem] font-bold uppercase leading-none tracking-[0.2em] text-bone">
+        Fubrio
       </span>
-      {!compact && (
-        <span className="font-display text-[1.35rem] font-semibold leading-none tracking-[-0.04em] text-bone">
-          Fubrio<span className="text-copper">.</span>
-        </span>
-      )}
     </span>
   );
 }

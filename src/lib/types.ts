@@ -42,6 +42,7 @@ export interface TeamMember {
   photo: string;
   email: string;
   linkedin: string;
+  instagram: string;
   website: string;
   founder: boolean;
   order: number;
