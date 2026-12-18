@@ -1,31 +1,35 @@
-export interface Creator {
+export interface Product {
   id: string;
   name: string;
-  handle: string;
-  channelUrl: string;
-  subscribersDisplay: string;
-  subscribersCount: number;
-  avgViews: string;
-  niche: string;
-  platform: string;
-  order: number;
-}
-
-export interface Brand {
-  id: string;
-  name: string;
-  link: string;
+  tagline: string;
   description: string;
   tags: string[];
+  technologies: string[];
+  statOneLabel: string;
+  statOneValue: string;
+  statTwoLabel: string;
+  statTwoValue: string;
+  link: string;
+  status: string;
   order: number;
 }
 
-export interface Review {
+export interface Service {
   id: string;
   name: string;
-  stars: number;
-  message: string;
-  role: string;
+  summary: string;
+  category: string;
+  deliverables: string[];
+  order: number;
+}
+
+export interface Post {
+  id: string;
+  title: string;
+  excerpt: string;
+  content: string;
+  tag: string;
+  readTime: number;
   date: string;
   order: number;
 }
@@ -44,8 +48,8 @@ export interface TeamMember {
 }
 
 export interface SiteData {
-  creators: Creator[];
-  brands: Brand[];
-  reviews: Review[];
+  products: Product[];
+  services: Service[];
+  posts: Post[];
   team: TeamMember[];
 }
