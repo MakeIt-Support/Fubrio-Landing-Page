@@ -106,7 +106,7 @@ Inquiry fields: `handle` stores the company or project name, `audience_scale` st
 
 ## API function
 
-`netlify/functions/api.mjs` is one classic handler that serves all `/api/*` routes through `public/_redirects`.
+`netlify/functions/api.mjs` is a classic handler that serves all `/api/*` routes through `public/_redirects`. The handler is split into small modules next to it: `lib.mjs` (shared helpers), `email.mjs`, `gmail.mjs`, `alerts.mjs`, `newsletters.mjs` and `admin.mjs`. Put every `.mjs` file from `netlify/functions/` in the function zip.
 
 Routes: health, email send, sync, inbound, confirm, attachment, gmail connect, callback, sync, disconnect, newsletters, unsubscribe, notify, alerts test, alerts chat id, ai, staff, settings.
 
@@ -121,7 +121,7 @@ npm run build
 The static site is written to `out/`. The Fubrio Netlify project is not linked to GitHub; deploys are uploaded from `out/`.
 
 ```bash
-cd netlify/functions && python3 -c "import zipfile; z=zipfile.ZipFile('/tmp/api.zip','w',zipfile.ZIP_DEFLATED); z.write('api.mjs','api.mjs'); z.close()" && cd ../..
+cd netlify/functions && python3 -c "import zipfile,glob; z=zipfile.ZipFile('/tmp/api.zip','w',zipfile.ZIP_DEFLATED); [z.write(f,f) for f in sorted(glob.glob('*.mjs'))]; z.close()" && cd ../..
 node scripts/deploy.mjs /tmp/api.zip
 ```
 
