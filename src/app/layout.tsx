@@ -41,8 +41,11 @@ export const metadata: Metadata = {
   authors: [{ name: "Fubrio", url: "https://fubrio.in" }],
   alternates: { canonical: "https://fubrio.in" },
   icons: {
-    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
-    apple: "/og-image.png",
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/logo.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: "/logo.png",
   },
   openGraph: {
     type: "website",
@@ -73,7 +76,7 @@ const organizationJsonLd = {
   "@type": "Organization",
   name: "Fubrio",
   url: "https://fubrio.in",
-  logo: "https://fubrio.in/favicon.svg",
+  logo: "https://fubrio.in/logo.png",
   email: "hello@fubrio.in",
   founder: { "@type": "Person", name: "K Nithin" },
   sameAs: [
