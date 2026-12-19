@@ -37,10 +37,10 @@ export default async function HomePage() {
             label="What we do"
             title={
               <>
-                One studio. A deliberately <span className="accent-italic">wide</span> bench.
+                Two ways we can <span className="accent-italic">work together.</span>
               </>
             }
-            description="We keep the team small and the range broad. Most projects start as one thing and end up as three: a site becomes a portal, a bot becomes a platform, an experiment becomes a product."
+            description="We are a small team with a wide range of work. Most projects start as one thing and grow into more: a site becomes a portal, a bot becomes a platform, a test becomes a product."
           />
           <Reveal>
             <Pillars />
@@ -54,10 +54,10 @@ export default async function HomePage() {
               label="How we work"
               title={
                 <>
-                  Five clear steps from <span className="accent-italic">first call</span> to upkeep.
+                  Five steps from the <span className="accent-italic">first call</span> to launch.
                 </>
               }
-              description="Whether you need a marketing site in three weeks or a product with accounts, payments and an admin area, the process stays the same. Everything is written down, and you can review each slice as it ships."
+              description="Whether you need a simple website or a full product with accounts, payments and an admin area, the process is the same. Everything is written down, and you can review each part as it ships."
             />
             <Reveal>
               <Process />
@@ -71,10 +71,10 @@ export default async function HomePage() {
             label="Products and services"
             title={
               <>
-                Things we finished, <span className="accent-italic">and still like.</span>
+                Our products, and <span className="accent-italic">what we build for you.</span>
               </>
             }
-            description="Our own products are live and free to try. The services list is the same bench we use on client work, from a landing page to an AI gateway and the servers underneath."
+            description="Our own products are live and free to try. The services list is the same team we use on client work, from a landing page to an AI gateway and the servers behind it."
           />
           <Reveal>
             <Work products={products} services={services} />
@@ -88,10 +88,10 @@ export default async function HomePage() {
               label="Who we build for"
               title={
                 <>
-                  Clients, communities and <span className="accent-italic">our own</span> products.
+                  Businesses, communities and <span className="accent-italic">our own</span> products.
                 </>
               }
-              description="Fubrio is a small software studio. We build for businesses that need software done right, for communities that need good tools, and for ourselves when an idea will not leave us alone."
+              description="We build for businesses that need software done right, for communities that need good tools, and for ourselves when an idea is worth building."
             />
             <Reveal>
               <Model />
@@ -108,7 +108,7 @@ export default async function HomePage() {
                 Notes from the <span className="accent-italic">studio.</span>
               </>
             }
-            description="How we price and scope work, why our products are built the way they are, and what running a small studio from India actually looks like."
+            description="Product updates, release notes, how we scope and price work, and what running a small studio from India looks like."
           />
           <Reveal>
             <Journal posts={posts} />
@@ -119,13 +119,13 @@ export default async function HomePage() {
           <div className="shell py-20 sm:py-28">
             <SectionHead
               index="06"
-              label="Foundation and goal"
+              label="About Fubrio"
               title={
                 <>
-                  Small studio. <span className="accent-italic">Serious</span> about what ships.
+                  A small studio that <span className="accent-italic">finishes</span> things.
                 </>
               }
-              description="Fubrio exists to build useful, beautiful and accessible digital products. The platform itself is proof of the work: the website, the products and the tools behind them are built by the same hands."
+              description="Fubrio exists to build useful, well made and accessible software. This website, our products and the tools behind them are built by the same team."
             />
             <Reveal>
               <About />
@@ -139,10 +139,10 @@ export default async function HomePage() {
             label="Founder and team"
             title={
               <>
-                The people who <span className="accent-italic">build and answer.</span>
+                The people behind <span className="accent-italic">Fubrio.</span>
               </>
             }
-            description="Leadership for Fubrio engineering, product and design. Small on purpose, so the people who scope the work are the people who deliver it."
+            description="A small team on purpose. The people who scope the work are the people who build it and answer your email."
           />
           <Reveal>
             <Team team={team} />
@@ -156,10 +156,10 @@ export default async function HomePage() {
               label="Contact us"
               title={
                 <>
-                  Let&apos;s build something <span className="accent-italic">worth shipping.</span>
+                  Tell us what you need <span className="accent-italic">built.</span>
                 </>
               }
-              description="Tell us what you need built, or how you want to work with Fubrio. Every message goes straight to the studio and gets a reply from a real person."
+              description="Start a project or ask about working with Fubrio. Every message goes to the studio and gets a reply from a real person, usually within one business day."
             />
             <Reveal>
               <Contact />
