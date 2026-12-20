@@ -97,6 +97,55 @@ function ProductCard({ product }: { product: Product }) {
   );
 }
 
+function ServiceList({ services }: { services: Service[] }) {
+  const groups: { category: string; items: Service[] }[] = [];
+  services.forEach((service) => {
+    const existing = groups.find((group) => group.category === service.category);
+    if (existing) existing.items.push(service);
+    else groups.push({ category: service.category, items: [service] });
+  });
+
+  return (
+    <div className="grid gap-4">
+      {groups.map((group) => (
+        <section key={group.category} className="overflow-hidden rounded-2xl border border-line bg-coal/60">
+          <div className="flex items-center justify-between border-b border-line px-5 py-3.5 sm:px-6">
+            <h3 className="font-mono text-[10px] uppercase tracking-[0.18em] text-copper">{group.category}</h3>
+            <span className="font-mono text-[10px] text-fog">
+              {group.items.length} {group.items.length === 1 ? "service" : "services"}
+            </span>
+          </div>
+          <ul className="divide-y divide-line">
+            {group.items.map((service) => (
+              <li key={service.id} className="px-5 py-5 sm:px-6">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+                  <div className="sm:max-w-[46%]">
+                    <h4 className="font-display text-[1.2rem] font-medium leading-tight tracking-[-0.025em] text-bone">
+                      {service.name}
+                    </h4>
+                    <p className="mt-1.5 text-[13px] leading-relaxed text-fog">{service.summary}</p>
+                  </div>
+                  <ul className="flex flex-wrap gap-1.5 sm:max-w-[52%] sm:justify-end">
+                    {service.deliverables.map((item) => (
+                      <li
+                        key={item}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white/[0.02] px-2.5 py-1 text-[11.5px] text-mist"
+                      >
+                        <Check className="h-3 w-3 shrink-0 text-copper" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  );
+}
+
 function openContact(role: "project" | "partnership") {
   window.dispatchEvent(new CustomEvent("fubrio:role", { detail: role }));
   document.getElementById("contact")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -106,6 +155,7 @@ function openContact(role: "project" | "partnership") {
 export function Work({ products, services }: { products: Product[]; services: Service[] }) {
   const [tab, setTab] = useState<"products" | "services">("products");
   const [open, setOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
 
   return (
     <div className="mt-10">
@@ -157,39 +207,31 @@ export function Work({ products, services }: { products: Product[]; services: Se
               <span className="font-medium text-bone">Three products, one studio.</span> Each one started as a
               tool we needed, then opened to everyone.
             </p>
-            <button type="button" onClick={() => setOpen(true)} className="btn-primary shrink-0">
-              Product details
-              <ArrowUpRight className="h-4 w-4" />
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <button type="button" onClick={() => setServicesOpen(true)} className="btn-ghost shrink-0 px-4 py-2.5 text-[13px]">
+                Services we offer
+                <ArrowUpRight className="h-4 w-4" />
+              </button>
+              <button type="button" onClick={() => setOpen(true)} className="btn-primary shrink-0">
+                Product details
+                <ArrowUpRight className="h-4 w-4" />
+              </button>
+            </div>
           </div>
         </>
       ) : (
         <>
-          <div className="mt-7 grid gap-px overflow-hidden rounded-[1.6rem] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-            {services.map((service, index) => (
-              <article key={service.id} className="group flex flex-col bg-coal p-6 transition duration-300 hover:bg-graphite">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-[10.5px] tracking-[0.16em] text-copper">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span className="rounded-full border border-line px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-fog">
-                    {service.category}
-                  </span>
-                </div>
-                <h3 className="mt-6 font-display text-[1.3rem] font-medium leading-[1.12] tracking-[-0.025em] text-bone">
-                  {service.name}
-                </h3>
-                <p className="mt-2.5 text-[13px] leading-relaxed text-fog">{service.summary}</p>
-                <ul className="mt-5 space-y-1.5 border-t border-line pt-4">
-                  {service.deliverables.map((item) => (
-                    <li key={item} className="flex items-center gap-2 text-[12.5px] text-mist">
-                      <Check className="h-3 w-3 shrink-0 text-copper" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
+          <div className="mt-7 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-[13px] text-fog">
+              {services.length} services, grouped by type. Every service is scoped and priced in writing first.
+            </p>
+            <button type="button" onClick={() => setServicesOpen(true)} className="btn-ghost shrink-0 px-4 py-2 text-[12px]">
+              Open full services list
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
+          <div className="mt-4">
+            <ServiceList services={services} />
           </div>
 
           <div className="mt-8 flex flex-col items-center justify-between gap-4 rounded-2xl border border-line bg-coal/50 px-6 py-5 sm:flex-row">
@@ -209,7 +251,7 @@ export function Work({ products, services }: { products: Product[]; services: Se
         open={open}
         onClose={() => setOpen(false)}
         eyebrow="Products we own and run"
-        title="Built in the studio, live for everyone"
+        title="Our products, built and run by Fubrio"
         wide
       >
         <div className="grid gap-4">
@@ -253,6 +295,34 @@ export function Work({ products, services }: { products: Product[]; services: Se
           Products are free to try unless stated on their own site. Client projects are scoped and priced in
           writing before work starts.
         </p>
+      </Modal>
+
+      <Modal
+        open={servicesOpen}
+        onClose={() => setServicesOpen(false)}
+        eyebrow="Services we offer"
+        title="Everything we can build for you"
+        wide
+      >
+        <p className="mb-4 max-w-2xl text-[13.5px] leading-relaxed text-fog">
+          Pick what fits your project, or mix a few. We scope the work in writing with a fixed price before any code
+          is written.
+        </p>
+        <ServiceList services={services} />
+        <div className="mt-6 flex flex-col items-center justify-between gap-3 rounded-2xl border border-line bg-white/[0.02] px-5 py-4 sm:flex-row">
+          <p className="text-[12.5px] text-fog">Not sure which service you need? Describe the problem and we will point you to the right one.</p>
+          <button
+            type="button"
+            onClick={() => {
+              setServicesOpen(false);
+              openContact("project");
+            }}
+            className="btn-primary shrink-0 px-4 py-2.5 text-[12.5px]"
+          >
+            Start a project
+            <ArrowUpRight className="h-4 w-4" />
+          </button>
+        </div>
       </Modal>
     </div>
   );

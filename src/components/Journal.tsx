@@ -66,7 +66,7 @@ export function Journal({ posts }: { posts: Post[] }) {
   const [activePost, setActivePost] = useState<Post | null>(null);
   const [readerOpen, setReaderOpen] = useState(false);
 
-  const dots = 6;
+  const dots = Math.max(2, Math.min(posts.length, 6));
 
   const scrollByCard = useCallback((direction: 1 | -1) => {
     const track = trackRef.current;
