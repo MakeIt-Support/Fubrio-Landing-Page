@@ -181,6 +181,14 @@ export function Footer() {
               LinkedIn
             </a>
             <a
+              href="https://www.instagram.com/wassup1t/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-[10px] uppercase tracking-[0.14em] text-fog transition hover:text-bone"
+            >
+              Instagram
+            </a>
+            <a
               href="mailto:hello@fubrio.in"
               className="font-mono text-[10px] uppercase tracking-[0.14em] text-fog transition hover:text-bone"
             >

@@ -7,9 +7,9 @@ const PILLARS = [
     index: "01",
     kicker: "For businesses and teams",
     icon: Code2,
-    title: "Custom software and product builds",
-    lead: "Websites, apps and internal tools built around how your team actually works.",
-    body: "We scope in writing, design the screens and states, then build in slices you can open and review. Fixed price for the agreed scope, and the code and accounts become yours on final payment.",
+    title: "Software built around your business",
+    lead: "Websites, apps and internal tools that fit how your team works.",
+    body: "We write the scope first, design the screens and states, then build in parts you can open and review. The price is fixed for the agreed scope, and the code and accounts become yours on final payment.",
     points: [
       "Marketing sites, portals and dashboards",
       "Accounts, payments and admin areas",
@@ -18,24 +18,24 @@ const PILLARS = [
     ],
     cta: "Start a project",
     role: "project",
-    side: "Client side",
+    side: "Client work",
   },
   {
     index: "02",
     kicker: "For builders and communities",
     icon: Sparkles,
-    title: "AI tools, bots and creative technology",
-    lead: "Automation, assistants and community systems that hold up under real use.",
-    body: "From AI gateways and coding agents to Discord bots, games and hosting, we build the tools we wished existed and open the good ones to everyone. Bloom is free, FubriOne adds no token markup, and Deoid shows every check it runs.",
+    title: "AI tools, bots and games",
+    lead: "Tools that work from day one and stay up when people use them.",
+    body: "We build AI gateways, coding agents, Discord bots, games and hosting. The best ones become our own products: Bloom is free, FubriOne adds no token markup, and Deoid shows every check it runs.",
     points: [
       "AI assistants and workflow automation",
-      "Discord bots and community platforms",
-      "Browser games and Minecraft systems",
+      "Discord bots and community tools",
+      "Browser games and Minecraft setups",
       "Hosting, servers and long term upkeep",
     ],
     cta: "Work with us",
     role: "partnership",
-    side: "Partner side",
+    side: "Partner work",
   },
 ];
 
@@ -51,28 +51,20 @@ export function Pillars() {
       {PILLARS.map((pillar) => {
         const Icon = pillar.icon;
         return (
-          <article
-            key={pillar.index}
-            className="panel panel-glow card-lift group flex flex-col p-7 sm:p-9"
-          >
+          <article key={pillar.index} className="panel panel-glow card-lift group flex flex-col p-7 sm:p-9">
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-3">
                 <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-line bg-white/[0.04] text-copper">
                   <Icon className="h-[18px] w-[18px]" />
                 </span>
-                <div>
-                  <p className="font-mono text-[9.5px] uppercase tracking-[0.2em] text-fog">
-                    Pillar {pillar.index}
-                  </p>
-                  <p className="mt-0.5 text-[13px] font-medium text-mist">{pillar.kicker}</p>
-                </div>
+                <p className="text-[13px] font-medium text-mist">{pillar.kicker}</p>
               </div>
-              <span className="font-display text-[3.4rem] font-medium leading-none tracking-[-0.06em] text-white/[0.07] transition duration-300 group-hover:text-copper/25">
+              <span className="font-display text-[2.2rem] font-medium leading-none tracking-[-0.05em] text-white/[0.08] transition duration-300 group-hover:text-copper/25">
                 {pillar.index}
               </span>
             </div>
 
-            <h3 className="mt-7 font-display text-[1.75rem] font-medium leading-[1.08] tracking-[-0.035em] text-bone sm:text-[2.05rem]">
+            <h3 className="mt-7 font-display text-[1.75rem] font-medium leading-[1.1] tracking-[-0.03em] text-bone sm:text-[2rem]">
               {pillar.title}
             </h3>
             <p className="mt-3 text-[15px] font-medium leading-snug text-bone/90">{pillar.lead}</p>

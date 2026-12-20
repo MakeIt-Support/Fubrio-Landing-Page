@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUpRight, Instagram, Mail } from "lucide-react";
 import type { TeamMember } from "@/lib/types";
 import { Modal } from "./Modal";
 
@@ -49,6 +49,17 @@ function MemberCard({ member }: { member: TeamMember }) {
           >
             LinkedIn
             <ArrowUpRight className="h-3 w-3" />
+          </a>
+        )}
+        {member.instagram && (
+          <a
+            href={member.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-mist underline-offset-4 transition hover:text-copper hover:underline"
+          >
+            <Instagram className="h-3 w-3" />
+            Instagram
           </a>
         )}
         {member.email && (

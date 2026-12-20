@@ -4,12 +4,12 @@ const VALUES = [
   {
     number: "01",
     title: "Scope before code",
-    text: "A fixed price and written scope before anything starts. If the scope changes, we quote the change rather than hiding it.",
+    text: "A fixed price and written scope before anything starts. If the scope changes, we quote the change instead of hiding it.",
   },
   {
     number: "02",
     title: "Own the whole outcome",
-    text: "Design, build, launch and upkeep sit with the same small team. Nothing important gets handed to strangers.",
+    text: "Design, build, launch and upkeep stay with the same small team. Nothing important gets handed to strangers.",
   },
   {
     number: "03",
@@ -19,7 +19,7 @@ const VALUES = [
   {
     number: "04",
     title: "Stay curious",
-    text: "Games, bots, AI gateways and strange experiments keep the bench sharp. The good ones become products anyone can use.",
+    text: "Games, bots, AI gateways and small experiments keep us sharp. The good ones become products anyone can use.",
   },
 ];
 
@@ -32,14 +32,13 @@ export function About() {
             <Crosshair className="h-[18px] w-[18px]" />
           </span>
           <p className="mt-6 font-mono text-[9.5px] uppercase tracking-[0.2em] text-copper">Our mission</p>
-          <h3 className="mt-3 font-display text-[1.7rem] font-medium leading-[1.1] tracking-[-0.035em] text-bone sm:text-[2rem]">
-            Build useful, beautiful and accessible software, then look after it.
+          <h3 className="mt-3 font-display text-[1.7rem] font-medium leading-[1.1] tracking-[-0.03em] text-bone sm:text-[2rem]">
+            Useful software, built to last.
           </h3>
           <p className="mt-4 text-[14.5px] leading-relaxed text-fog">
-            Fubrio is a digital technology and creative ecosystem founded by K Nithin and headquartered in India.
-            We design and build web products for clients, and we run our own: Bloom, a free Discord bot; FubriOne,
-            an AI model gateway; and Deoid, an AI development workspace. Everything is built in the open, and the
-            website itself is part of the product.
+            Fubrio is a software studio founded by K Nithin and based in India. We design and build web products
+            for clients, and we run our own: Bloom, a free Discord bot; FubriOne, an AI inference router; and
+            Deoid, an AI coding workspace. We build in the open, and this website is part of the work too.
           </p>
         </div>
 
@@ -47,14 +46,14 @@ export function About() {
           <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-line bg-white/[0.04] text-copper">
             <Compass className="h-[18px] w-[18px]" />
           </span>
-          <p className="mt-6 font-mono text-[9.5px] uppercase tracking-[0.2em] text-copper">Our vision</p>
-          <h3 className="mt-3 font-display text-[1.7rem] font-medium leading-[1.1] tracking-[-0.035em] text-bone sm:text-[2rem]">
-            A small studio whose software people keep using.
+          <p className="mt-6 font-mono text-[9.5px] uppercase tracking-[0.2em] text-copper">Our goal</p>
+          <h3 className="mt-3 font-display text-[1.7rem] font-medium leading-[1.1] tracking-[-0.03em] text-bone sm:text-[2rem]">
+            A studio clients come back to.
           </h3>
           <p className="mt-4 text-[14.5px] leading-relaxed text-fog">
-            We want Fubrio to be the place clients return to for the next build because the last one still works
-            two years later. For builders, we want our products to stay free where they can, honest about limits,
-            and useful on day one. Good tools should earn trust, not attention.
+            We want clients to return for the next build because the last one still works two years later. For
+            builders, we want our products to stay free where they can, be clear about their limits, and be
+            useful from day one. Good tools should earn trust, not attention.
           </p>
         </div>
       </div>

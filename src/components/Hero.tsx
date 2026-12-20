@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowDownRight, ArrowUpRight, BadgeCheck, Check } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, BadgeCheck } from "lucide-react";
 
 function CountUp({
   end,
@@ -73,6 +73,27 @@ export interface HeroStat {
   note: string;
 }
 
+const LIVE_PRODUCTS = [
+  {
+    name: "FubriOne",
+    line: "AI inference router",
+    note: "Your keys, one API, 8 routing aliases",
+    href: "https://fubrione.xyz",
+  },
+  {
+    name: "Deoid",
+    line: "AI coding workspace",
+    note: "Chat, code and publish in one tab",
+    href: "https://deoid.xyz",
+  },
+  {
+    name: "Bloom",
+    line: "Discord bot",
+    note: "150+ commands, free for every server",
+    href: "https://bloom.fubrio.in",
+  },
+];
+
 export function Hero({ stats }: { stats: HeroStat[] }) {
   return (
     <section id="top" className="relative overflow-hidden pt-[68px]">
@@ -80,8 +101,7 @@ export function Hero({ stats }: { stats: HeroStat[] }) {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
-          backgroundImage:
-            "linear-gradient(to right, rgba(237,237,231,0.045) 1px, transparent 1px)",
+          backgroundImage: "linear-gradient(to right, rgba(237,237,231,0.045) 1px, transparent 1px)",
           backgroundSize: "calc(100% / 6) 100%",
           maskImage: "linear-gradient(to bottom, black, transparent 92%)",
           WebkitMaskImage: "linear-gradient(to bottom, black, transparent 92%)",
@@ -95,27 +115,24 @@ export function Hero({ stats }: { stats: HeroStat[] }) {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-copper opacity-60" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-copper" />
             </span>
-            Independent software studio
+            Software studio in India
           </span>
           <span className="hidden font-mono text-[10.5px] uppercase tracking-[0.2em] text-fog sm:block">
-            India / Working worldwide
+            Working worldwide
           </span>
         </div>
 
         <div className="grid items-center gap-12 pb-14 pt-12 lg:grid-cols-12 lg:gap-8 lg:pb-20 lg:pt-16">
           <div className="lg:col-span-7">
             <h1 className="display-title text-[2.85rem] leading-[0.95] sm:text-[4.3rem] lg:text-[5.2rem]">
-              Software, products,
+              We build software
               <br />
-              and the occasional
-              <br />
-              <span className="accent-italic">strange</span> experiment.
+              people <span className="accent-italic">keep using.</span>
             </h1>
 
             <p className="mt-7 max-w-xl text-[15.5px] leading-relaxed text-fog sm:text-[17px]">
-              Fubrio is a small studio in India. We design and build websites, apps, games, Discord bots and
-              AI tools for clients, then stick around to look after them. Our own products, FubriOne, Deoid and
-              Bloom, are live and free to try.
+              Fubrio is a software studio. We build websites, apps, AI tools, games and Discord bots for
+              clients. We also build and run our own products: FubriOne, Deoid and Bloom.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -124,7 +141,7 @@ export function Hero({ stats }: { stats: HeroStat[] }) {
                 <ArrowUpRight className="h-4 w-4" />
               </button>
               <a href="#work" className="btn-ghost px-6 py-3.5 text-sm">
-                See what we built
+                See our products
                 <ArrowDownRight className="h-4 w-4" />
               </a>
             </div>
@@ -136,88 +153,61 @@ export function Hero({ stats }: { stats: HeroStat[] }) {
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <BadgeCheck className="h-3.5 w-3.5 text-copper" />
-                Written handover
+                Code and accounts are yours
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <BadgeCheck className="h-3.5 w-3.5 text-copper" />
-                We answer our own inbox
+                Reply usually within 24 hours
               </span>
             </div>
           </div>
 
-          <div className="relative lg:col-span-5">
-            <div className="relative mx-auto h-[390px] w-full max-w-[430px] sm:h-[420px]">
-              <div
-                className="absolute left-1 top-14 w-[88%] animate-drift rounded-[1.4rem] border border-line bg-graphite/80 p-5"
-                style={{ ["--rot" as string]: "-5deg", animationDelay: "1.2s" }}
-                aria-hidden="true"
-              >
-                <p className="font-mono text-[9.5px] uppercase tracking-[0.2em] text-fog">Also live</p>
-                <p className="mt-2 font-display text-xl tracking-[-0.03em] text-mist">Bloom for Discord</p>
-                <p className="mt-1 text-[12px] text-fog">Free bot, 150+ slash commands</p>
-                <div className="mt-4 flex gap-2">
-                  <span className="rounded-full border border-line px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.14em] text-fog">
-                    Community
-                  </span>
-                  <span className="rounded-full border border-line px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.14em] text-fog">
-                    Free
-                  </span>
-                </div>
+          <div className="lg:col-span-5">
+            <div className="panel panel-glow p-6 sm:p-7">
+              <div className="flex items-center justify-between border-b border-line pb-4">
+                <p className="font-mono text-[9.5px] uppercase tracking-[0.2em] text-fog">Live products</p>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-copper/15 px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.14em] text-copper">
+                  <span className="h-1.5 w-1.5 rounded-full bg-copper" />
+                  In use
+                </span>
               </div>
 
-              <div
-                className="absolute right-0 top-[64px] z-10 w-[94%] animate-drift rounded-[1.5rem] border border-white/15 bg-coal p-6 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)] sm:top-[72px]"
-                style={{ ["--rot" as string]: "2.5deg" }}
-              >
-                <div className="flex items-center justify-between border-b border-line pb-4">
-                  <span className="font-mono text-[9.5px] uppercase tracking-[0.2em] text-fog">Release sheet</span>
-                  <span className="rounded-full bg-copper/15 px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.14em] text-copper">
-                    Build 026
-                  </span>
+              <ul className="divide-y divide-line">
+                {LIVE_PRODUCTS.map((item) => (
+                  <li key={item.name}>
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center justify-between gap-4 py-4"
+                    >
+                      <span className="min-w-0">
+                        <span className="flex flex-wrap items-baseline gap-x-2">
+                          <span className="font-display text-[1.2rem] font-medium tracking-[-0.03em] text-bone">
+                            {item.name}
+                          </span>
+                          <span className="text-[12px] text-fog">{item.line}</span>
+                        </span>
+                        <span className="mt-1 block text-[12.5px] text-mist">{item.note}</span>
+                      </span>
+                      <ArrowUpRight className="h-4 w-4 shrink-0 text-fog transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-copper" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-2 flex items-center justify-between rounded-2xl border border-line bg-white/[0.03] px-4 py-3.5">
+                <div>
+                  <p className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-fog">Also doing client work</p>
+                  <p className="mt-0.5 text-[13px] font-medium text-bone">Websites, apps, bots, games and hosting</p>
                 </div>
-
-                <dl className="divide-y divide-line text-[13px]">
-                  <div className="flex items-center justify-between gap-4 py-3.5">
-                    <dt className="text-fog">Product</dt>
-                    <dd className="text-right">
-                      <span className="block font-medium text-bone">Deoid</span>
-                      <span className="block text-[11.5px] text-fog">AI development workspace</span>
-                    </dd>
-                  </div>
-                  <div className="flex items-center justify-between gap-4 py-3.5">
-                    <dt className="text-fog">Stack</dt>
-                    <dd className="text-right">
-                      <span className="block font-medium text-bone">Next.js and TypeScript</span>
-                      <span className="block text-[11.5px] text-fog">esbuild and Postgres</span>
-                    </dd>
-                  </div>
-                  <div className="flex items-center justify-between gap-4 py-3.5">
-                    <dt className="text-fog">Shipped</dt>
-                    <dd className="text-right font-medium text-bone">Real files and checks</dd>
-                  </div>
-                  <div className="flex items-center justify-between gap-4 py-3.5">
-                    <dt className="text-fog">Handover</dt>
-                    <dd className="text-right font-medium text-bone">Code and accounts</dd>
-                  </div>
-                </dl>
-
-                <div className="mt-2 flex items-center justify-between rounded-2xl border border-line bg-white/[0.03] px-4 py-3.5">
-                  <div>
-                    <p className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-fog">Status</p>
-                    <p className="mt-0.5 text-[13px] font-medium text-bone">Live and maintained</p>
-                  </div>
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-copper text-ink">
-                    <Check className="h-4 w-4" />
-                  </span>
-                </div>
-              </div>
-
-              <div
-                className="absolute left-0 top-0 z-30 animate-drift rounded-2xl border border-white/15 bg-bone px-4 py-3.5 text-ink shadow-[0_20px_50px_-20px_rgba(0,0,0,0.9)]"
-                style={{ ["--rot" as string]: "-3deg", animationDelay: "0.5s" }}
-              >
-                <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-ink/55">Avg. first reply</p>
-                <p className="mt-0.5 font-display text-2xl font-semibold tracking-[-0.04em]">Under 24h</p>
+                <a
+                  href="#work"
+                  aria-label="See services"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-copper text-ink transition hover:bg-[#e07a52]"
+                >
+                  <ArrowDownRight className="h-4 w-4" />
+                </a>
               </div>
             </div>
           </div>

@@ -8,14 +8,14 @@ export function Model() {
           <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-line bg-white/[0.04] text-copper">
             <Building2 className="h-[18px] w-[18px]" />
           </span>
-          <span className="font-mono text-[9.5px] uppercase tracking-[0.2em] text-fog">Founders and teams</span>
+          <span className="font-mono text-[9.5px] uppercase tracking-[0.2em] text-fog">Businesses</span>
         </div>
         <h3 className="mt-6 font-display text-[1.5rem] font-medium leading-[1.1] tracking-[-0.03em] text-bone">
-          Businesses that need software built right
+          Teams that need software built right
         </h3>
         <p className="mt-3 text-[14px] leading-relaxed text-fog">
-          You have a product, an operation or an idea that needs a real build team. We plug in, scope the work in
-          writing and ship slices you can use while the rest is still in progress.
+          You have a product, a process or an idea that needs a real build team. We scope the work in writing
+          and ship parts you can use while the rest is still in progress.
         </p>
         <ul className="mt-6 space-y-2 border-t border-line pt-5 text-[13px] text-mist">
           <li>Fixed scope and fixed price</li>
@@ -29,14 +29,14 @@ export function Model() {
           <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-copper/40 bg-copper/15 text-copper">
             <Handshake className="h-[18px] w-[18px]" />
           </span>
-          <span className="font-mono text-[9.5px] uppercase tracking-[0.2em] text-copper">The Fubrio way</span>
+          <span className="font-mono text-[9.5px] uppercase tracking-[0.2em] text-copper">How we work</span>
         </div>
         <h3 className="mt-6 font-display text-[1.7rem] font-medium leading-[1.05] tracking-[-0.035em] text-bone">
-          One team from brief to upkeep.
+          One team from first call to launch.
         </h3>
         <p className="mt-3 text-[14px] leading-relaxed text-mist">
           No account managers and no handoff layer. The people who scope the work are the people who build it and
-          answer the email. We write the scope, build in slices, test on real devices and stay on after launch.
+          answer the email. We write the scope, build in parts, test on real devices and stay on after launch.
         </p>
         <div className="mt-6 grid grid-cols-3 gap-px overflow-hidden rounded-xl border border-line bg-line text-center">
           {[
@@ -59,16 +59,14 @@ export function Model() {
           <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-line bg-white/[0.04] text-copper">
             <Users className="h-[18px] w-[18px]" />
           </span>
-          <span className="font-mono text-[9.5px] uppercase tracking-[0.2em] text-fog">
-            Creators and communities
-          </span>
+          <span className="font-mono text-[9.5px] uppercase tracking-[0.2em] text-fog">Communities</span>
         </div>
         <h3 className="mt-6 font-display text-[1.5rem] font-medium leading-[1.1] tracking-[-0.03em] text-bone">
           Communities that run on good tools
         </h3>
         <p className="mt-3 text-[14px] leading-relaxed text-fog">
-          Server owners, creator teams and communities who need bots, games, storefronts or a place to host them.
-          We build tools that are free to run and honest about their limits.
+          Server owners, creators and communities who need bots, games, storefronts or a place to host them. We
+          build tools that are free to run and honest about their limits.
         </p>
         <ul className="mt-6 space-y-2 border-t border-line pt-5 text-[13px] text-mist">
           <li>Bloom bot and custom Discord systems</li>
