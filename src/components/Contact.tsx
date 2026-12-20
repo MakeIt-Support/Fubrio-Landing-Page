@@ -29,7 +29,6 @@ const PARTNERSHIP_TYPES = [
   "Product partnership",
   "Distribution or reseller",
   "Creator or community collab",
-  "Sponsorship or advertising",
   "Something else",
 ];
 
