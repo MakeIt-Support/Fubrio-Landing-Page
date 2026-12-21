@@ -103,7 +103,7 @@ d.text((72, 454), "We also build and run FubriOne, Deoid and Bloom.", font=body,
 d.line([(72, 520), (1128, 520)], fill=LINE, width=2)
 d.text((72, 548), "fubrio.in", font=manrope(23, 800), fill=COPPER)
 d.text((1128, 552), "FubriOne  /  Deoid  /  Bloom", font=manrope(19, 600), fill=FOG, anchor="ra")
-og.convert("RGB").quantize(colors=128, method=2).save(os.path.join(OUT, "og-image.png"), optimize=True)
+og.convert("RGB").quantize(colors=4, method=2, dither=Image.Dither.NONE).save(os.path.join(OUT, "og-image.png"), optimize=True)
 
 # Square logo 512x512
 sq = Image.new("RGB", (512, 512), (8, 8, 10))
